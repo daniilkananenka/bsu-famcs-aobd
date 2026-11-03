@@ -1,0 +1,24 @@
+# поток с заданной скоростью: producer.py <rate> 90, measure.py <topic> 60
+# flink rates
+flink-out: records=59234 latency ms p50=53 p95=99 p99=103 max=108 throughput=989 ev/s
+sent 90000 events (937 late) in 90.0 s, 1000 ev/s
+flink-out: records=295784 latency ms p50=51 p95=99 p99=104 max=113 throughput=4949 ev/s
+sent 450000 events (4530 late) in 90.0 s, 5000 ev/s
+flink-out: records=591517 latency ms p50=49 p95=98 p99=104 max=128 throughput=9886 ev/s
+sent 900000 events (9085 late) in 90.0 s, 10000 ev/s
+flink-out: records=887979 latency ms p50=45 p95=97 p99=104 max=117 throughput=14853 ev/s
+sent 1349991 events (13613 late) in 90.0 s, 15000 ev/s
+# spark rates
+spark-out: records=2103 latency ms p50=179 p95=236 p99=337 max=474 throughput=985 ev/s
+sent 90000 events (874 late) in 90.0 s, 1000 ev/s
+spark-out: records=2566 latency ms p50=139 p95=190 p99=268 max=349 throughput=4941 ev/s
+sent 450000 events (4400 late) in 90.0 s, 5000 ev/s
+spark-out: records=2996 latency ms p50=125 p95=171 p99=236 max=330 throughput=9860 ev/s
+sent 899999 events (9064 late) in 90.0 s, 10000 ev/s
+spark-out: records=3031 latency ms p50=124 p95=169 p99=223 max=274 throughput=14835 ev/s
+sent 1349993 events (13465 late) in 90.0 s, 15000 ev/s
+
+# накопленный топик: producer.py 0 -2000000, затем state earliest и measure.py <topic> 60/100
+sent 2000000 events (19995 late) in 52.1 s, 38368 ev/s
+flink-out: records=1980604 latency ms p50=32532 p95=54599 p99=56403 max=56975 throughput=595213 ev/s
+spark-out: records=208 latency ms p50=105095 p95=130119 p99=130549 max=130886 throughput=174193 ev/s
